@@ -14,8 +14,8 @@ The pilot below compared docs with a summary made for the test. This one uses th
 
 | Condition | What Claude could read |
 |---|---|
-| Agent-managed docs | Code + `docs/` (index, design notes, append-only journal; about 630 KB) |
-| PKG | Code + the project's PKG: an index and 12 topic files, about 20 KB, with pointers to the design docs |
+| Agent-managed docs | Code + the project's local `docs/` folder: my setup before PKG. Claude manages it on its own inside the project folder (index, design notes I approve, append-only work journal), never trimmed; about 630 KB. |
+| PKG | Code + the same knowledge moved to the central PKG repo: an index and 12 topic files, about 20 KB, with pointers to the design notes |
 
 ### Results
 

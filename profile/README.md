@@ -52,8 +52,8 @@ A record of direction changes and how decisions were made. Because these files k
 
 Five questions about one of my projects, asked in fresh sessions (Opus 5.5, 3 runs per question and condition). A separate agent wrote the questions without seeing PKG, and another graded the answers without knowing the condition.
 
-- **Agent-managed docs**: a `docs/` folder in the project that Claude writes as its own working memory (about 630 KB)
-- **PKG**: the real PKG for that project (an index plus 12 topic files, about 20 KB)
+- **Agent-managed docs** (my setup before PKG): a local `docs/` folder inside each project, kept separate from the code and managed by Claude on its own. Claude decides what to record and when, under a few rules I set: an index, design notes I approve, and an append-only work journal. Nothing is trimmed, so it only grows (about 630 KB for this project).
+- **PKG**: the same project's knowledge moved to the central PKG repo: an index plus 12 topic files, about 20 KB, with pointers back to the design notes.
 
 | Set of 5 questions | Agent-managed docs | PKG |
 |---|---|---|
