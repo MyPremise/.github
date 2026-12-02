@@ -20,8 +20,8 @@ It stores, in plain Markdown, only what code and git can't tell: why, intent, ne
 
 1. **Load**: The global `CLAUDE.md` imports `INDEX.md`. Since it enters every session, it holds only about 1 KB of rules.
 2. **Find**: Claude looks up `projects/<folder-name>.md` by the working folder's name. If there is none, it checks the full list (`_index.md`).
-3. **Read**: Only the files needed are read. When a file exceeds 2 KB, unnecessary content is dropped first; if it is still too large, it is split into a folder.
-4. **Write**: Notes are written in batches at milestones, on important decisions, and at session end, then committed locally.
+3. **Read**: Only the files needed are read. A project over 2 KB is split into an index and topic files; the index says which file to read for which task. Topic files point to related topics, so an answer doesn't stop at one file.
+4. **Write**: Notes are written right away, as soon as the user decides something or a date or number comes up. Waiting for "session end" didn't work, because sessions rarely end cleanly. Each decision keeps its reason and the rejected alternative. A choice that was adopted and later replaced is marked *superseded*, not *rejected*. Commits stay local and are batched.
 5. **Verify**: Facts are dated, and anything not from an official source is tagged with its source and `unconfirmed`. Schedules and numbers are re-read before answering; on a mismatch, Claude checks the original source and corrects the record.
 6. **Sync**: Pull and push happen only when the user says so.
 
@@ -48,21 +48,24 @@ A record of direction changes and how decisions were made. Because these files k
 - **Excluded from search (`.ignore`)**: `history/` is listed in `.ignore`, so it doesn't show up in Claude's file search (ripgrep). The files are still committed to git.
 - **Read**: Files are opened directly only when the user asks. Otherwise they stay out of the context, saving tokens.
 
-### Quick Check (2026-12-02)
+### Benchmark (2026-12-03)
 
-Three questions about one of my projects, asked in fresh sessions (Opus 5.5, one run per condition):
+Five questions about one of my projects, asked in fresh sessions (Opus 5.5, 3 runs per question and condition). A separate agent wrote the questions without seeing PKG, and another graded the answers without knowing the condition.
 
-- **No memory**: code only
-- **Agent-managed docs**: a `docs/` folder in the project that Claude writes as its own working memory (index, design notes, append-only journal; about 630 KB, under rules I set)
-- **PKG-style**: one ~2 KB summary of decisions, state and gotchas
+- **Agent-managed docs**: a `docs/` folder in the project that Claude writes as its own working memory (about 630 KB)
+- **PKG**: the real PKG for that project (an index plus 12 topic files, about 20 KB)
 
-| | No memory | Agent-managed docs | PKG-style |
-|---|---|---|---|
-| Input tokens | 390k | 400k | 135k |
-| Time | 128 s | 109 s | 61 s |
-| Score (of 13) | 7.5 | 13 | 12 |
+| Set of 5 questions | Agent-managed docs | PKG |
+|---|---|---|
+| Input tokens | 2.76M | 1.81M |
+| Time | 247 s | 203 s |
+| Cost | $2.71 | $1.58 |
+| Score (of 20) | 18.5 | 16.5 |
+| Wrong claims (15 answers) | 1 | 0 |
 
-For planning a code change, docs and PKG-style used about the same input. This is a small pilot: Claude wrote the summary and questions and graded the answers. The PKG-style runs had no detailed docs and didn't include the cost of loading the global index. [Details and limits](https://github.com/MyPremise/.github/blob/main/profile/pkg-benchmark.md)
+PKG lost points on two questions because of record errors: it wrote a choice that was adopted then replaced as "rejected", and it missed two deferred items. After fixing those records and adding the superseded rule, re-runs of those two questions went from 3.25 to 3.92 and from 2.6 to 3.3 (of 4).
+
+This is still small: one project, Claude wrote the memory and graded the answers. [Details, per-question numbers and the earlier pilot](https://github.com/MyPremise/.github/blob/main/profile/pkg-benchmark.md)
 
 ### Roadmap
 
