@@ -4,6 +4,10 @@
   <img src="./images/mypremise-runner.png" alt="Character running with an RTX 5070 Ti" width="220" />
 </p>
 
+<p align="center">
+  The groundwork for my work.
+</p>
+
 ## <img src="./images/pkg-headline.svg" alt="Private - PKG (Personal Knowledge Graph)" width="100%" />
 
 ### How It Works
