@@ -1,8 +1,10 @@
-# MyPremise
+# <img src="./images/mypremise-headline.svg" alt="MyPremise" width="100%" />
 
----
+<p align="center">
+  <img src="./images/mypremise-runner.png" alt="Character running with an RTX 5070 Ti" width="320" />
+</p>
 
-## Personal Knowledge Graph
+## <img src="./images/pkg-headline.svg" alt="Private - PKG (Personal Knowledge Graph)" width="100%" />
 
 ### How It Works
 
