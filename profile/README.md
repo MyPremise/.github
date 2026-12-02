@@ -48,6 +48,22 @@ A record of direction changes and how decisions were made. Because these files k
 - **Excluded from search (`.ignore`)**: `history/` is listed in `.ignore`, so it doesn't show up in Claude's file search (ripgrep). The files are still committed to git.
 - **Read**: Files are opened directly only when the user asks. Otherwise they stay out of the context, saving tokens.
 
+### Quick Check (2026-12-02)
+
+Three questions about one of my projects, asked in fresh sessions (Opus 5.5, one run per condition):
+
+- **No memory**: code only
+- **Agent-managed docs**: a `docs/` folder in the project that Claude writes as its own working memory (index, design notes, append-only journal; about 630 KB, under rules I set)
+- **PKG-style**: one ~2 KB summary of decisions, state and gotchas
+
+| | No memory | Agent-managed docs | PKG-style |
+|---|---|---|---|
+| Input tokens | 390k | 400k | 135k |
+| Time | 128 s | 109 s | 61 s |
+| Score (of 13) | 7.5 | 13 | 12 |
+
+For planning a code change, docs and PKG-style used about the same input. This is a small pilot: Claude wrote the summary and questions and graded the answers. The PKG-style runs had no detailed docs and didn't include the cost of loading the global index. [Details and limits](https://github.com/MyPremise/.github/blob/main/profile/pkg-benchmark.md)
+
 ### Roadmap
 
 PKG is still being refined through daily use. Once it is more systematic and proves reliable, I'm open to releasing it as a template that anyone can set up.
