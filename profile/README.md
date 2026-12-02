@@ -25,9 +25,7 @@ It stores, in plain Markdown, only what code and git can't tell: why, intent, ne
 
 A Claude Code plugin that compares the local repo with GitHub every minute and shows the status above the prompt.
 
-<img src="./images/pkg-sync-latest.png" alt="pkg-sync showing PKG: latest" width="500" />
-
-<img src="./images/pkg-sync-unpushed.png" alt="pkg-sync showing PKG: unpushed, 5 changed" width="500" />
+<img src="./images/pkg-sync.svg" alt="pkg-sync showing PKG: latest, and PKG: unpushed with 5 changed" width="100%" />
 
 | Label | Meaning |
 |---|---|
