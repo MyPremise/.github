@@ -1,7 +1,7 @@
 # <img src="./images/mypremise-headline.svg" alt="MyPremise" width="100%" />
 
 <p align="center">
-  <img src="./images/mypremise-runner.png" alt="Character running with an RTX 5070 Ti" width="320" />
+  <img src="./images/mypremise-runner.png" alt="Character running with an RTX 5070 Ti" width="220" />
 </p>
 
 ## <img src="./images/pkg-headline.svg" alt="Private - PKG (Personal Knowledge Graph)" width="100%" />
@@ -25,7 +25,9 @@ It stores, in plain Markdown, only what code and git can't tell: why, intent, ne
 
 A Claude Code plugin that compares the local repo with GitHub every minute and shows the status above the prompt.
 
-<img src="./images/pkg-sync.svg" alt="pkg-sync showing PKG: latest, and PKG: unpushed with 5 changed" width="100%" />
+<p align="center">
+  <img src="./images/pkg-sync.svg" alt="pkg-sync showing PKG: latest, and PKG: unpushed with 5 changed" width="60%" />
+</p>
 
 | Label | Meaning |
 |---|---|
