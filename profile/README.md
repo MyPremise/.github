@@ -8,6 +8,18 @@
   The groundwork for my work.
 </p>
 
+<img src="./images/projects-headline.svg" alt="Projects" width="100%" />
+
+| Project | What it is | Contents |
+|---|---|---|
+| [**PKG**](#pkg) | Project memory that lets Claude carry context across sessions and projects | [How It Works](#how-it-works) · [pkg-sync](#pkg-sync) · [history](#history) · [Benchmark](#pkg-benchmark) · [Roadmap](#roadmap) |
+
+<br />
+
+---
+
+<a name="pkg"></a>
+
 ## <img src="./images/pkg-headline.svg" alt="Private - PKG (Personal Knowledge Graph)" width="100%" />
 
 ### How It Works
@@ -47,6 +59,8 @@ A record of direction changes and how decisions were made. Because these files k
 - **Write (append-only)**: Entries are only added to the end of the file. If an existing line is changed or removed, a pre-commit hook rejects the commit.
 - **Excluded from search (`.ignore`)**: `history/` is listed in `.ignore`, so it doesn't show up in Claude's file search (ripgrep). The files are still committed to git.
 - **Read**: Files are opened directly only when the user asks. Otherwise they stay out of the context, saving tokens.
+
+<a name="pkg-benchmark"></a>
 
 ### Benchmark (2026-12-03)
 
