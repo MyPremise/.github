@@ -8,6 +8,10 @@
   The groundwork for my work.
 </p>
 
+I bought an RTX 5070 Ti for gaming, then barely played. MyPremise is my attempt to put it to work: a home server that sleeps when idle and wakes on request, plus the personal tools I build along the way.
+
+> **Status:** the GPU server is still being planned. PKG is the first project in daily use.
+
 <img src="./images/projects-headline.svg" alt="Projects" width="100%" />
 
 | Project | What it is | Contents |
