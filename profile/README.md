@@ -17,7 +17,7 @@ I bought an RTX 5070 Ti for gaming, then barely played. MyPremise is my attempt 
 | Project | What it is | Contents |
 |---|---|---|
 | [**PKG**](#pkg) | Project memory that lets Claude carry context across sessions and projects | [How It Works](#how-it-works) · [pkg-sync](#pkg-sync) · [history](#history) · [Benchmark](#pkg-benchmark) · [Roadmap](#roadmap) |
-| [**HiveMind**](#hivemind) | Group your machines into Linux "hives" so you and AI agents can work across all of them | [What It Is](#what-it-is) · [Status](#status) · [Repo](https://github.com/MyPremise/HiveMind) |
+| [**HiveMind**](#hivemind) | Group your machines into Linux "hives" so you and AI agents can work across all of them | [What It Is](#what-it-is) · [Permissions](#permissions) · [Status](#status) · [Repo](https://github.com/MyPremise/HiveMind) |
 
 <br />
 
@@ -112,6 +112,23 @@ HiveMind groups your machines (desktops, laptops, VMs) into **hives**. A hive is
 - **node**: a machine attached to a hive. Each node decides, per hive and per path, what the hive may read, write or run.
 - **controller**: a device allowed to operate a hive
 
+### Permissions
+
+Agents run inside a hive, so a hive can never change its own permissions. A prompt-injected agent can't widen its access.
+
+- **Ceiling**: a local file on each node sets the most it will ever expose. Only someone at the node can change it.
+- **Grants**: a controller gives each hive access per path, signed with its key. The node checks the signature.
+- What a hive actually gets is the grant **∩** the ceiling, so even a compromised controller can't go past the ceiling.
+
+Later, one large project can be split into sub-hives, each with only the access its part needs. A parent hive can hand down only a subset of what it holds:
+
+    hive "project"        /proj       rwx
+    ├── hive "frontend"   /proj/web   rw
+    ├── hive "backend"    /proj/api   rwx
+    └── hive "infra"      /etc        r     ✗ refused: "project" doesn't hold it
+
+Nested hives come after v1, but grants carry a delegation chain from the start, so adding them later won't break compatibility.
+
 ### Status
 
-Design, no code yet. The first public release (0.1.0) is planned as the `/nod` mount plus running commands on a node, so an agent can work across machines. [Design overview](https://github.com/MyPremise/HiveMind/blob/main/docs/overview.md)
+Design, no code yet. It will be written in Go. The first public release (0.1.0) is planned as the `/nod` mount plus running commands on a node, so an agent can work across machines. [Design overview](https://github.com/MyPremise/HiveMind/blob/main/docs/overview.md)
