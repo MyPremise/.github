@@ -99,7 +99,10 @@ PKG is still being refined through daily use. Once it is more systematic and pro
 ## <img src="./images/hivemind-headline.svg" alt="Public - HiveMind (multi-machine hives)" width="100%" />
 
 <p align="center">
-  <img src="./images/hivemind-icon.svg" alt="HiveMind icon: six hexagons stacked 1-2-3, linked from the top" width="160" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./images/hivemind-logo-dark.svg" />
+    <img src="./images/hivemind-logo-light.svg" alt="HiveMind logo: six hexagons stacked 1-2-3, linked from the top, next to the name" width="360" />
+  </picture>
 </p>
 
 ### What It Is
