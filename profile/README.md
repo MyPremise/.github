@@ -10,13 +10,14 @@
 
 I bought an RTX 5070 Ti for gaming, then barely played. MyPremise is my attempt to put it to work: a home server that sleeps when idle and wakes on request, plus the personal tools I build along the way.
 
-> **Status:** the GPU server is still being planned. PKG is the first project in daily use.
+> **Status:** the GPU server is still being planned. PKG is the first project in daily use. HiveMind is in design.
 
 <img src="./images/projects-headline.svg" alt="Projects" width="100%" />
 
 | Project | What it is | Contents |
 |---|---|---|
 | [**PKG**](#pkg) | Project memory that lets Claude carry context across sessions and projects | [How It Works](#how-it-works) · [pkg-sync](#pkg-sync) · [history](#history) · [Benchmark](#pkg-benchmark) · [Roadmap](#roadmap) |
+| [**HiveMind**](#hivemind) | Group your machines into Linux "hives" so you and AI agents can work across all of them | [What It Is](#what-it-is) · [Status](#status) · [Repo](https://github.com/MyPremise/HiveMind) |
 
 <br />
 
@@ -88,3 +89,29 @@ This is still small: one project, Claude wrote the memory and graded the answers
 ### Roadmap
 
 PKG is still being refined through daily use. Once it is more systematic and proves reliable, I'm open to releasing it as a template that anyone can set up.
+
+<br />
+
+---
+
+<a name="hivemind"></a>
+
+## <img src="./images/hivemind-headline.svg" alt="Public - HiveMind (multi-machine hives)" width="100%" />
+
+### What It Is
+
+HiveMind groups your machines (desktops, laptops, VMs) into **hives**. A hive is a Linux environment where each machine's file tree is mounted under `/nod/<node>`. From one place you can browse, move files and run commands on any of them, and an AI coding agent running in the hive can work across all of them with its ordinary file tools.
+
+    hive "dev"
+    └── /nod/
+        ├── desktop/   ← desktop's file tree
+        ├── laptop/    ← laptop's file tree
+        └── vm1/       ← VM's file tree
+
+- **hive**: a Linux environment grouping a set of nodes under `/nod/`
+- **node**: a machine attached to a hive. Each node decides, per hive and per path, what the hive may read, write or run.
+- **controller**: a device allowed to operate a hive
+
+### Status
+
+Design, no code yet. The first public release (0.1.0) is planned as the `/nod` mount plus running commands on a node, so an agent can work across machines. [Design overview](https://github.com/MyPremise/HiveMind/blob/main/docs/overview.md)
