@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -3 320 320" width="320" height="320">
+<title>HiveMind</title>
+<g stroke="#8b5cf6" stroke-width="22" stroke-linecap="round">
+<line x1="340" y1="63" x2="285.7" y2="157"/>
+<line x1="340" y1="63" x2="394.3" y2="157"/>
+<line x1="285.7" y1="157" x2="231.4" y2="251"/>
+<line x1="285.7" y1="157" x2="340" y2="251"/>
+<line x1="394.3" y1="157" x2="448.6" y2="251"/>
+</g><g stroke-linejoin="round">
+<path d="M340.0,21.0 L376.4,42.0 L376.4,84.0 L340.0,105.0 L303.6,84.0 L303.6,42.0Z" fill="#a78bfa" stroke="#7c3aed" stroke-width="14"/>
+<path d="M340.0,39.0 L360.8,51.0 L360.8,75.0 L340.0,87.0 L319.2,75.0 L319.2,51.0Z" fill="#ddd6fe" stroke="#ddd6fe" stroke-width="6"/>
+<path d="M285.7,115.0 L322.1,136.0 L322.1,178.0 L285.7,199.0 L249.3,178.0 L249.3,136.0Z" fill="#a5b4fc" stroke="#6366f1" stroke-width="14"/>
+<path d="M285.7,133.0 L306.5,145.0 L306.5,169.0 L285.7,181.0 L264.9,169.0 L264.9,145.0Z" fill="#e0e7ff" stroke="#e0e7ff" stroke-width="6"/>
+<path d="M394.3,115.0 L430.7,136.0 L430.7,178.0 L394.3,199.0 L357.9,178.0 L357.9,136.0Z" fill="#93c5fd" stroke="#3b82f6" stroke-width="14"/>
+<path d="M394.3,133.0 L415.1,145.0 L415.1,169.0 L394.3,181.0 L373.5,169.0 L373.5,145.0Z" fill="#dbeafe" stroke="#dbeafe" stroke-width="6"/>
+<path d="M231.4,209.0 L267.8,230.0 L267.8,272.0 L231.4,293.0 L195.0,272.0 L195.0,230.0Z" fill="#7dd3fc" stroke="#0ea5e9" stroke-width="14"/>
+<path d="M231.4,227.0 L252.2,239.0 L252.2,263.0 L231.4,275.0 L210.6,263.0 L210.6,239.0Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="6"/>
+<path d="M340.0,209.0 L376.4,230.0 L376.4,272.0 L340.0,293.0 L303.6,272.0 L303.6,230.0Z" fill="#7dd3fc" stroke="#0ea5e9" stroke-width="14"/>
+<path d="M340.0,227.0 L360.8,239.0 L360.8,263.0 L340.0,275.0 L319.2,263.0 L319.2,239.0Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="6"/>
+<path d="M448.6,209.0 L485.0,230.0 L485.0,272.0 L448.6,293.0 L412.2,272.0 L412.2,230.0Z" fill="#7dd3fc" stroke="#0ea5e9" stroke-width="14"/>
+<path d="M448.6,227.0 L469.4,239.0 L469.4,263.0 L448.6,275.0 L427.8,263.0 L427.8,239.0Z" fill="#bae6fd" stroke="#bae6fd" stroke-width="6"/>
+</g></svg>

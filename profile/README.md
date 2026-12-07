@@ -98,6 +98,10 @@ PKG is still being refined through daily use. Once it is more systematic and pro
 
 ## <img src="./images/hivemind-headline.svg" alt="Public - HiveMind (multi-machine hives)" width="100%" />
 
+<p align="center">
+  <img src="./images/hivemind-icon.svg" alt="HiveMind icon: six hexagons stacked 1-2-3, linked from the top" width="160" />
+</p>
+
 ### What It Is
 
 HiveMind groups your machines (desktops, laptops, VMs) into **hives**. A hive is a Linux environment where each machine's file tree is mounted under `/nod/<node>`. From one place you can browse, move files and run commands on any of them, and an AI coding agent running in the hive can work across all of them with its ordinary file tools.
