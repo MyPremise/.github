@@ -10,6 +10,8 @@
 
 I bought an RTX 5070 Ti for gaming, then barely played. MyPremise is my attempt to put it to work: a home server that sleeps when idle and wakes on request, plus the personal tools I build along the way.
 
+The tools share one idea: what an AI agent remembers and what it may do should live in plain files and the environment around it, not inside the agent. PKG keeps its memory in files, and HiveMind puts its machines and permissions in the environment.
+
 > **Status:** the GPU server is still being planned. PKG is the first project in daily use. HiveMind is in design.
 
 <img src="./images/projects-headline.svg" alt="Projects" width="100%" />
